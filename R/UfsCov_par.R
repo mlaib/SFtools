@@ -2,15 +2,16 @@
 #'
 #' Applies the UfsCov algorithm based on the space filling concept,
 #' by using a sequatial forward search (SFS).This function
-#' offers a parellel computing.
+#' offers a parellel computing. With the \pkg{fastdist} package it is the
+#' same as \code{UfsCov(data, threads = ncores)}.
 #' @usage UfsCov_par(data, ncores=2)
 #' @param data Data of class: \code{matrix} or \code{data.frame}.
 #' @param ncores Number of cores to use (by default: \code{ncores=2}).
 #' @return A list of two elements:
 #'  \itemize{
-#'   \item \code{CovD} a vector containing the coverage measure of
+#'   \item \code{CoValue} a vector containing the coverage measure of
 #'   each step of the SFS.
-#'   \item \code{IdR} a vector containing the added variables during
+#'   \item \code{VarName} a vector containing the added variables during
 #'   the selection procedure.
 #'   }
 #' @author Mohamed Laib \email{Mohamed.Laib@@unil.ch}
@@ -65,12 +66,16 @@
 #' Geosciences, 133 104328}.
 #' 
 #'
-#' @import Biobase doParallel parallel
+#' @importFrom parallel makeCluster stopCluster clusterExport parRapply
 #' @importFrom utils setTxtProgressBar txtProgressBar
 #' @export
 #'
 
 UfsCov_par<-function(data, ncores=2){
+  # fastdist uses the threads itself: a cluster is not necessary.
+  if (requireNamespace("fastdist", quietly = TRUE)) {
+    return(UfsCov(data, threads = ncores))
+  }
   so<-so1<-as.matrix(1:ncol(data))
   sf<-0
   ind<-c()
@@ -78,9 +83,9 @@ UfsCov_par<-function(data, ncores=2){
   dat<- apply(data , MARGIN = 2,FUN = function(X) (X - min(X))/diff(range(X)))
   cl <- makeCluster(ncores)
   bprog <- txtProgressBar(min = 0, max = ncol(data))
-  clusterExport(cl, varlist = c("measr","dat","sf","so"), envir=environment())
+  clusterExport(cl, varlist = c("measr","nn_dist","dat","sf","so"), envir=environment())
   for (i in 1:ncol(data)){
-    disA<-parRapply(cl, so, function(X) (measr(dat[,c(X,sf)])))
+    disA<-parRapply(cl, so, function(X) (measr(dat[,c(X,sf)], threads = 1)))
     ind<-c(ind,so[which.min(disA)])
     vlu<-c(vlu,min(disA, na.rm = TRUE))
     sf<-ind

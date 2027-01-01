@@ -13,7 +13,7 @@ code please visit the GitHub repository:
 <https://github.com/mlaib/SFtools>.
 
 #### Version
-1.0.0
+1.1.0
 
 #### Authors
 Mohamed Laib and Mikhail Kanevski
@@ -50,19 +50,43 @@ geo-environmental data, 2019.
 Use it
 ------
 
-    # Install it from CRAN:
-    install.packages("SFtools")
+### R
 
-    # Or from GitHub:
-    # First, you need to install: Biobase
-    
-    if (!requireNamespace("BiocManager", quietly = TRUE))
-    install.packages("BiocManager")
-    BiocManager::install("Biobase")
-    
+    # From GitHub:
     devtools::install_github("mlaib/SFtools")
 
     library(SFtools)
+
+The nearest-neighbor search of `UfsCov` uses the package
+[fastdist](https://github.com/mlaib/fastdist) when it is installed, and
+`matchpt` of the Bioconductor package Biobase otherwise. Install one of the
+two. Both give the same result. fastdist is faster (13 times for 50,000
+points and 7 features on 10 threads) and uses several threads:
+
+    # fastdist (needs the Rust compiler):
+    #   git clone https://github.com/mlaib/fastdist
+    #   R CMD INSTALL fastdist/r/fastdist
+
+    # or Biobase:
+    if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+    BiocManager::install("Biobase")
+
+    Results <- UfsCov(dat, threads = 4)   # threads: used with fastdist
+
+The version 0.1.0 on CRAN is an earlier version.
+
+### Python
+
+The folder `python/` holds the Python version. It gives the same selected
+features as the R version. See `python/README.md`.
+
+    pip install "git+https://github.com/mlaib/SFtools#subdirectory=python"
+
+    import sftools
+    x, names = sftools.sim_data(1000, seed=1)
+    res = sftools.ufs_cov(x, names=names)
+    res.selected
 
 Numerical experiments
 ---------------------

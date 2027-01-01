@@ -4,17 +4,21 @@
 \alias{UfsCov}
 \title{UfsCov algorithm for unsupervised feature selection}
 \usage{
-UfsCov(data)
+UfsCov(data, threads = 0)
 }
 \arguments{
 \item{data}{Data of class: \code{matrix} or \code{data.frame}.}
+
+\item{threads}{Number of threads of the nearest-neighbor search, when
+the \pkg{fastdist} package is installed (by default: \code{threads = 0},
+all available threads).}
 }
 \value{
 A list of two elements:
  \itemize{
-  \item \code{CovD} a vector containing the coverage measure of
+  \item \code{CoValue} a vector containing the coverage measure of
   each step of the SFS.
-  \item \code{IdR} a vector containing the added variables during
+  \item \code{VarName} a vector containing the added variables during
   the selection procedure.
   }
 }
@@ -23,9 +27,14 @@ Applies the UfsCov algorithm based on the space filling concept,
 by using a sequatial forward search (SFS).
 }
 \details{
-Since the algorithm is based on pairwise distances, and
-according to the computing power of your machine, large number of
-data points can take much time and needs more memory.
+The algorithm computes the distance from each data point to
+its nearest neighbor many times. The computing time is quadratic in the
+number of data points. The distance matrix is not stored.
+
+The nearest-neighbor search uses the \pkg{fastdist} package when it is
+installed (\url{https://github.com/mlaib/fastdist}), and
+\code{matchpt} of the \pkg{Biobase} package otherwise. The two give the
+same result; \pkg{fastdist} is faster and uses several threads.
 }
 \note{
 The algorithm does not deal with missing values and constant

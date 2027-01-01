@@ -14,16 +14,17 @@ UfsCov_par(data, ncores=2)
 \value{
 A list of two elements:
  \itemize{
-  \item \code{CovD} a vector containing the coverage measure of
+  \item \code{CoValue} a vector containing the coverage measure of
   each step of the SFS.
-  \item \code{IdR} a vector containing the added variables during
+  \item \code{VarName} a vector containing the added variables during
   the selection procedure.
   }
 }
 \description{
 Applies the UfsCov algorithm based on the space filling concept,
 by using a sequatial forward search (SFS).This function
-offers a parellel computing.
+offers a parellel computing. With the \pkg{fastdist} package it is the
+same as \code{UfsCov(data, threads = ncores)}.
 }
 \details{
 Since the algorithm is based on pairwise distances, and

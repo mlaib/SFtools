@@ -1,14 +1,16 @@
 Package: SFtools
 Type: Package
 Title: Space Filling Based Tools for Data Mining
-Version: 1.0.0
+Version: 1.1.0
 Author: Mohamed Laib and Mikhail Kanevski
 Maintainer: Mohamed Laib <laib.med@gmail.com>
 Description: Contains space filling based tools for
-    machine learning and data mining. Some functions offer
-    several computational techniques and deal with the out of
-    memory for large big data by using the ff package.
-Imports: Biobase, doParallel, parallel, stats
+    machine learning and data mining. The main function is a filter
+    algorithm for unsupervised feature selection, based on the coverage
+    measure. The nearest-neighbor search uses the 'fastdist' package when
+    it is installed.
+Imports: parallel, stats, utils
+Suggests: fastdist, Biobase
 License: GPL-3
 URL: https://mlaib.github.io/
 BugReports: https://github.com/mlaib/SFtools/issues

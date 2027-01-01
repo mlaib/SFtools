@@ -2,23 +2,31 @@
 #'
 #' Applies the UfsCov algorithm based on the space filling concept,
 #' by using a sequatial forward search (SFS).
-#' @usage UfsCov(data)
+#' @usage UfsCov(data, threads = 0)
 #' @param data Data of class: \code{matrix} or \code{data.frame}.
+#' @param threads Number of threads of the nearest-neighbor search, when
+#' the \pkg{fastdist} package is installed (by default: \code{threads = 0},
+#' all available threads).
 #'
 #' @return A list of two elements:
 #'  \itemize{
-#'   \item \code{CovD} a vector containing the coverage measure of
+#'   \item \code{CoValue} a vector containing the coverage measure of
 #'   each step of the SFS.
-#'   \item \code{IdR} a vector containing the added variables during
+#'   \item \code{VarName} a vector containing the added variables during
 #'   the selection procedure.
 #'   }
 #' @author Mohamed Laib \email{Mohamed.Laib@@unil.ch}
 #'
 #' @note The algorithm does not deal with missing values and constant
 #' features. Please make sure to remove them.
-#' @details Since the algorithm is based on pairwise distances, and
-#' according to the computing power of your machine, large number of
-#' data points can take much time and needs more memory.
+#' @details The algorithm computes the distance from each data point to
+#' its nearest neighbor many times. The computing time is quadratic in the
+#' number of data points. The distance matrix is not stored.
+#'
+#' The nearest-neighbor search uses the \pkg{fastdist} package when it is
+#' installed (\url{https://github.com/mlaib/fastdist}), and
+#' \code{matchpt} of the \pkg{Biobase} package otherwise. The two give the
+#' same result; \pkg{fastdist} is faster and uses several threads.
 #'
 #' @examples
 #' Sim_Data<-SimData(n=800)
@@ -74,11 +82,10 @@
 #' \href{https://www.sciencedirect.com/science/article/pii/S0098300418310975}{Computers & 
 #' Geosciences, 133 104328}.
 #'
-#' @import Biobase
 #' @importFrom utils setTxtProgressBar txtProgressBar
 #' @export
 
-UfsCov<-function(data){
+UfsCov<-function(data, threads = 0){
   if (!is.matrix(data) & !is.data.frame(data)) {
     stop('X must be a matrix or a data frame.')
   }
@@ -89,7 +96,7 @@ UfsCov<-function(data){
   bprog <- txtProgressBar(min = 0, max = ncol(data))
 
   for (i in 1:ncol(data)){
-    disA<-apply(so, 1,FUN=function(a) (measr(dat[,c(a,sf)])))
+    disA<-apply(so, 1,FUN=function(a) (measr(dat[,c(a,sf)], threads = threads)))
     ind<-c(ind,so[which.min(disA)])
     vlu<-c(vlu,min(disA, na.rm = TRUE))
     sf<-ind
@@ -105,12 +112,27 @@ UfsCov<-function(data){
   return(list(CoValue=vlu, VarName=sf))}
 
 
-measr<-function (design, verbose=F) {
+# Coverage measure of a set of points: the coefficient of variation of the
+# distances to the nearest neighbor.
+measr<-function (design, verbose=F, threads = 0) {
   X <- as.matrix(design)
   n <- nrow(X)
-  Dmin <- as.matrix(matchpt(X)[,2]) 
+  # A constant feature gives missing values after the scaling.
+  if (anyNA(X)) return(NaN)
+  Dmin <- as.matrix(nn_dist(X, threads))
   gammabar <- mean(Dmin)
   s <- sum(apply(Dmin, 1, FUN = function(a) ((a - gammabar)^2)))
   cov <- (1/gammabar) * ((1/n) * s)^(1/2)
   return(cov)}
 
+# Distance from each point to its nearest other point.
+nn_dist<-function (X, threads = 0) {
+  if (requireNamespace("fastdist", quietly = TRUE)) {
+    return(as.vector(fastdist::knn(X, 1, threads = threads)$distances))
+  }
+  if (requireNamespace("Biobase", quietly = TRUE)) {
+    return(Biobase::matchpt(X)[,2])
+  }
+  stop("SFtools needs the 'fastdist' package or the 'Biobase' package ",
+       "for the nearest-neighbor search. Please install one of them.")
+}

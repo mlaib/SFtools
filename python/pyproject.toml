@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sftools"
+version = "1.1.0"
+description = "Space filling based tools for data mining: unsupervised feature selection with the coverage measure"
+readme = "README.md"
+authors = [{ name = "Mohamed Laib", email = "laib.med@gmail.com" }, { name = "Mikhail Kanevski" }]
+license = { text = "GPL-3.0-only" }
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+
+[project.optional-dependencies]
+# The package "fastdist" on PyPI is a different project: install from GitHub.
+fast = ["fastdist @ git+https://github.com/mlaib/fastdist#subdirectory=python"]
+scipy = ["scipy>=1.8"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/mlaib/SFtools"
+
+[tool.setuptools]
+packages = ["sftools"]
