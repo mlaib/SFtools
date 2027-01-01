@@ -2,7 +2,7 @@
 #'
 #' Applies the UfsCov algorithm based on the space filling concept,
 #' by using a sequatial forward search (SFS).This function
-#' offers a parellel computing. With the \pkg{fastdist} package it is the
+#' offers a parellel computing. With the \pkg{exactdist} package it is the
 #' same as \code{UfsCov(data, threads = ncores)}.
 #' @usage UfsCov_par(data, ncores=2)
 #' @param data Data of class: \code{matrix} or \code{data.frame}.
@@ -72,8 +72,8 @@
 #'
 
 UfsCov_par<-function(data, ncores=2){
-  # fastdist uses the threads itself: a cluster is not necessary.
-  if (requireNamespace("fastdist", quietly = TRUE)) {
+  # exactdist uses the threads itself: a cluster is not necessary.
+  if (requireNamespace("exactdist", quietly = TRUE)) {
     return(UfsCov(data, threads = ncores))
   }
   so<-so1<-as.matrix(1:ncol(data))

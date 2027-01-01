@@ -10,9 +10,8 @@ pip install "git+https://github.com/mlaib/SFtools#subdirectory=python"
 
 The nearest-neighbor search uses the first of these that is installed:
 
-1. [`fastdist`](https://github.com/mlaib/fastdist): exact, on several threads. Recommended for more than a few thousand points. It needs the Rust compiler to install:
-   `pip install "git+https://github.com/mlaib/fastdist#subdirectory=python"`.
-   The package named `fastdist` on PyPI is a different project.
+1. [`exactdist`](https://github.com/mlaib/exactdist): exact, on several threads. Recommended for more than a few thousand points. It needs the Rust compiler to install:
+   `pip install "git+https://github.com/mlaib/exactdist#subdirectory=python"`.
 2. SciPy (`cKDTree`).
 3. A plain NumPy search.
 

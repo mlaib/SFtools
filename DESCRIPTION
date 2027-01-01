@@ -7,10 +7,10 @@ Maintainer: Mohamed Laib <laib.med@gmail.com>
 Description: Contains space filling based tools for
     machine learning and data mining. The main function is a filter
     algorithm for unsupervised feature selection, based on the coverage
-    measure. The nearest-neighbor search uses the 'fastdist' package when
+    measure. The nearest-neighbor search uses the 'exactdist' package when
     it is installed.
 Imports: parallel, stats, utils
-Suggests: fastdist, Biobase
+Suggests: exactdist, Biobase
 License: GPL-3
 URL: https://mlaib.github.io/
 BugReports: https://github.com/mlaib/SFtools/issues

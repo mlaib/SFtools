@@ -5,7 +5,7 @@
 #' @usage UfsCov(data, threads = 0)
 #' @param data Data of class: \code{matrix} or \code{data.frame}.
 #' @param threads Number of threads of the nearest-neighbor search, when
-#' the \pkg{fastdist} package is installed (by default: \code{threads = 0},
+#' the \pkg{exactdist} package is installed (by default: \code{threads = 0},
 #' all available threads).
 #'
 #' @return A list of two elements:
@@ -23,10 +23,10 @@
 #' its nearest neighbor many times. The computing time is quadratic in the
 #' number of data points. The distance matrix is not stored.
 #'
-#' The nearest-neighbor search uses the \pkg{fastdist} package when it is
-#' installed (\url{https://github.com/mlaib/fastdist}), and
+#' The nearest-neighbor search uses the \pkg{exactdist} package when it is
+#' installed (\url{https://github.com/mlaib/exactdist}), and
 #' \code{matchpt} of the \pkg{Biobase} package otherwise. The two give the
-#' same result; \pkg{fastdist} is faster and uses several threads.
+#' same result; \pkg{exactdist} is faster and uses several threads.
 #'
 #' @examples
 #' Sim_Data<-SimData(n=800)
@@ -127,12 +127,12 @@ measr<-function (design, verbose=F, threads = 0) {
 
 # Distance from each point to its nearest other point.
 nn_dist<-function (X, threads = 0) {
-  if (requireNamespace("fastdist", quietly = TRUE)) {
-    return(as.vector(fastdist::knn(X, 1, threads = threads)$distances))
+  if (requireNamespace("exactdist", quietly = TRUE)) {
+    return(as.vector(exactdist::knn(X, 1, threads = threads)$distances))
   }
   if (requireNamespace("Biobase", quietly = TRUE)) {
     return(Biobase::matchpt(X)[,2])
   }
-  stop("SFtools needs the 'fastdist' package or the 'Biobase' package ",
+  stop("SFtools needs the 'exactdist' package or the 'Biobase' package ",
        "for the nearest-neighbor search. Please install one of them.")
 }
