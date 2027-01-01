@@ -13,7 +13,7 @@ requires-python = ">=3.9"
 dependencies = ["numpy>=1.22"]
 
 [project.optional-dependencies]
-fast = ["yadist @ git+https://github.com/mlaib/yadist#subdirectory=python"]
+fast = ["yadist"]
 scipy = ["scipy>=1.8"]
 test = ["pytest"]
 

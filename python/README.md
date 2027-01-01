@@ -10,8 +10,7 @@ pip install "git+https://github.com/mlaib/SFtools#subdirectory=python"
 
 The nearest-neighbor search uses the first of these that is installed:
 
-1. [`yadist`](https://github.com/mlaib/yadist): exact, on several threads. Recommended for more than a few thousand points. It needs the Rust compiler to install:
-   `pip install "git+https://github.com/mlaib/yadist#subdirectory=python"`.
+1. [`yadist`](https://github.com/mlaib/yadist): exact, on several threads. Recommended for more than a few thousand points. Install it with `pip install yadist`; the installation needs the Rust compiler.
 2. SciPy (`cKDTree`).
 3. A plain NumPy search.
 
