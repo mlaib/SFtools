@@ -23,7 +23,7 @@ A list of two elements:
 \description{
 Applies the UfsCov algorithm based on the space filling concept,
 by using a sequatial forward search (SFS).This function
-offers a parellel computing. With the \pkg{exactdist} package it is the
+offers a parellel computing. With the \pkg{yadist} package it is the
 same as \code{UfsCov(data, threads = ncores)}.
 }
 \details{

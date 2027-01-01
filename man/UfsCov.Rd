@@ -10,7 +10,7 @@ UfsCov(data, threads = 0)
 \item{data}{Data of class: \code{matrix} or \code{data.frame}.}
 
 \item{threads}{Number of threads of the nearest-neighbor search, when
-the \pkg{exactdist} package is installed (by default: \code{threads = 0},
+the \pkg{yadist} package is installed (by default: \code{threads = 0},
 all available threads).}
 }
 \value{
@@ -31,10 +31,10 @@ The algorithm computes the distance from each data point to
 its nearest neighbor many times. The computing time is quadratic in the
 number of data points. The distance matrix is not stored.
 
-The nearest-neighbor search uses the \pkg{exactdist} package when it is
-installed (\url{https://github.com/mlaib/exactdist}), and
+The nearest-neighbor search uses the \pkg{yadist} package when it is
+installed (\url{https://github.com/mlaib/yadist}), and
 \code{matchpt} of the \pkg{Biobase} package otherwise. The two give the
-same result; \pkg{exactdist} is faster and uses several threads.
+same result; \pkg{yadist} is faster and uses several threads.
 }
 \note{
 The algorithm does not deal with missing values and constant

@@ -58,21 +58,21 @@ Use it
     library(SFtools)
 
 The nearest-neighbor search of `UfsCov` uses the package
-[exactdist](https://github.com/mlaib/exactdist) when it is installed, and
+[yadist](https://github.com/mlaib/yadist) when it is installed, and
 `matchpt` of the Bioconductor package Biobase otherwise. Install one of the
-two. Both give the same result. exactdist uses several threads and is
+two. Both give the same result. yadist uses several threads and is
 faster for large data sets:
 
-    # exactdist (needs the Rust compiler):
-    #   git clone https://github.com/mlaib/exactdist
-    #   R CMD INSTALL exactdist/r/exactdist
+    # yadist (needs the Rust compiler):
+    #   git clone https://github.com/mlaib/yadist
+    #   R CMD INSTALL yadist/r/yadist
 
     # or Biobase:
     if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
     BiocManager::install("Biobase")
 
-    Results <- UfsCov(dat, threads = 4)   # threads: used with exactdist
+    Results <- UfsCov(dat, threads = 4)   # threads: used with yadist
 
 The version 0.1.0 on CRAN is an earlier version.
 

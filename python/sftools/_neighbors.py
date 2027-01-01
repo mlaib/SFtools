@@ -2,12 +2,12 @@
 import numpy as np
 
 
-def _exactdist():
+def _yadist():
     try:
-        import exactdist
+        import yadist
     except ImportError:
         return None
-    return exactdist
+    return yadist
 
 
 def _scipy_tree():
@@ -19,9 +19,9 @@ def _scipy_tree():
 
 
 def backend():
-    """Name of the nearest-neighbor method in use: "exactdist", "scipy" or "numpy"."""
-    if _exactdist() is not None:
-        return "exactdist"
+    """Name of the nearest-neighbor method in use: "yadist", "scipy" or "numpy"."""
+    if _yadist() is not None:
+        return "yadist"
     if _scipy_tree() is not None:
         return "scipy"
     return "numpy"
@@ -47,8 +47,8 @@ def _brute(x):
 def nearest_distance(x, threads=0):
     """Euclidean distance from each row of `x` to its nearest other row.
 
-    The search uses the package `exactdist` when it is installed
-    (https://github.com/mlaib/exactdist): exact, and on several threads.
+    The search uses the package `yadist` when it is installed
+    (https://github.com/mlaib/yadist): exact, and on several threads.
     Otherwise it uses a k-d tree of SciPy, or a plain NumPy search. The
     NumPy search selects the neighbor with a formula that can choose
     another neighbor at an almost equal distance.
@@ -57,14 +57,14 @@ def nearest_distance(x, threads=0):
     ----------
     x : array of shape (n, d), n >= 2
     threads : int
-        Number of threads for `exactdist` and SciPy (0 = all available).
+        Number of threads for `yadist` and SciPy (0 = all available).
     """
     x = np.ascontiguousarray(x, dtype=np.float64)
     if x.ndim == 1:
         x = x[:, None]
     if x.ndim != 2 or len(x) < 2:
         raise ValueError("x must have 2 dimensions and at least 2 rows")
-    fd = _exactdist()
+    fd = _yadist()
     if fd is not None:
         _, dist = fd.knn(x, 1, threads=threads)
         return np.asarray(dist).reshape(-1)

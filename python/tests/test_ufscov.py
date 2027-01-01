@@ -29,7 +29,7 @@ def brute(x):
 @pytest.fixture(params=["default", "scipy", "numpy"])
 def method(request, monkeypatch):
     if request.param != "default":
-        monkeypatch.setattr(_neighbors, "_exactdist", lambda: None)
+        monkeypatch.setattr(_neighbors, "_yadist", lambda: None)
     if request.param == "numpy":
         monkeypatch.setattr(_neighbors, "_scipy_tree", lambda: None)
     elif request.param == "scipy":
