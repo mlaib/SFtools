@@ -60,8 +60,8 @@ Use it
 The nearest-neighbor search of `UfsCov` uses the package
 [fastdist](https://github.com/mlaib/fastdist) when it is installed, and
 `matchpt` of the Bioconductor package Biobase otherwise. Install one of the
-two. Both give the same result. fastdist is faster (13 times for 50,000
-points and 7 features on 10 threads) and uses several threads:
+two. Both give the same result. fastdist uses several threads and is
+faster for large data sets:
 
     # fastdist (needs the Rust compiler):
     #   git clone https://github.com/mlaib/fastdist
